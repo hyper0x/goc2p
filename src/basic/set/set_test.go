@@ -174,6 +174,23 @@ func testSetString(t *testing.T, newSet func() Set, typeName string) {
 
 // ----- Set 公用函数测试 -----
 
+func TestIsSupersetEqualSize(t *testing.T) {
+	one, other := NewSimpleSet(), NewSimpleSet()
+	if !IsSuperset(one, other) {
+		t.Error("the empty set is a superset of itself")
+	}
+	one.Add(1)
+	other.Add(2)
+	if IsSuperset(one, other) {
+		t.Error("equal size alone does not imply containment")
+	}
+	one.Add(2)
+	other.Add(1)
+	if !IsSuperset(one, other) || !IsSuperset(other, one) {
+		t.Error("equal sets must be supersets of each other")
+	}
+}
+
 func TestIsSuperset(t *testing.T) {
 	defer func() {
 		if err := recover(); err != nil {

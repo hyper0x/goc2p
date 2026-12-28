@@ -16,13 +16,8 @@ func IsSuperset(one Set, other Set) bool {
 	if one == nil || other == nil {
 		return false
 	}
-	oneLen := one.Len()
-	otherLen := other.Len()
-	if oneLen == 0 || oneLen == otherLen {
+	if one.Len() < other.Len() {
 		return false
-	}
-	if oneLen > 0 && otherLen == 0 {
-		return true
 	}
 	for _, v := range other.Elements() {
 		if !one.Contains(v) {
